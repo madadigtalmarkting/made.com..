@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول</title>
+
+<style>
+body{
+  font-family: Tahoma;
+  background:#f2f4f7;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+.box{
+  background:#fff;
+  padding:60px;
+  width:320px;
+  border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h3{
+  text-align:center;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#2f4b6e;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h3>تسجيل الدخول</h3>
+
+  <input type="text" id="username" placeholder="اسم المستخدم">
+  <input type="password" id="password" placeholder="كلمة المرور">
+
+  <button onclick="login()">دخول</button>
+</div>
+
+<script>
+
+// المستخدمين
+const users = [
+  { username: "zeyad", password: "ziad2325", role: "admin" },
+  { username: "walaa", password: "walaa4545", role: "employee" },
+  { username: "haba", password: "haba2222", role: "employee" },
+  { username: "mona", password: "3333", role: "employee" }
+];
+
+// تسجيل الدخول
+function login(){
+
+  let u = document.getElementById("username").value.trim();
+  let p = document.getElementById("password").value.trim();
+
+  let user = users.find(x => x.username === u && x.password === p);
+
+  if(user){
+
+    alert("مرحبا " + user.username);
+
+    // تحويل للصفحة
+    window.location.href = "index1.html";
+
+  } else {
+    alert("❌ اسم المستخدم أو كلمة المرور خطأ");
+  }
+}
+
+</script>
+
+</body>
+</html>

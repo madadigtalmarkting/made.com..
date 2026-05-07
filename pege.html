@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سجل العملاء</title>
+
+<style>
+
+body{
+  font-family:Tahoma;
+  background:#f2f4f7;
+  margin:0;
+}
+
+/* الهيدر */
+
+.header{
+  background:#2f4b6e;
+  color:#fff;
+  padding:10px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header-buttons{
+  display:flex;
+  gap:10px;
+}
+
+.btn{
+  background:#fff;
+  color:#2f4b6e;
+  padding:10px 15px;
+  border-radius:6px;
+  text-decoration:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.btn:hover{
+  background:hsl(217, 88%, 78%);
+}
+
+/* الجدول */
+
+.container{
+  width:95%;
+  margin:20px auto;
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  background:#fff;
+  border-collapse:collapse;
+  box-shadow:0 0 10px #ddd;
+}
+
+th,td{
+  padding:12px;
+  border:1px solid #eee;
+  text-align:center;
+}
+
+th{
+  background:#2f4b6e;
+  color:#fff;
+}
+
+/* الأزرار */
+
+button{
+  border:none;
+  padding:8px 12px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.edit{
+  background:#2f4b6e;
+  color:#fff;
+}
+
+.delete{
+  background:red;
+  color:#fff;
+}
+
+/* الحقول */
+
+input,
+textarea{
+  width:90%;
+  padding:5px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+textarea{
+  resize:none;
+  height:50px;
+}
+
+/* موبايل */
+
+@media(max-width:768px){
+
+  .header{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+  }
+
+  .header-buttons{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الهيدر -->
+
+<div class="header">
+
+  <h2>سجل العملاء</h2>
+
+  <div class="header-buttons">
+
+    <a href="index1.html" class="btn">
+      تسجيل عميل
+    </a>
+
+    <a href="index3.html" class="btn">
+      لوحة التحكم
+    </a>
+
+  </div>
+
+</div>
+
+<!-- الجدول -->
+
+<div class="container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>الاسم</th>
+<th>رقم التلفون</th>
+<th>البريد الإلكتروني</th>
+<th>التاريخ</th>
+<th>الخدمة</th>
+<th>ملاحظات</th>
+<th>تعديل</th>
+<th>حذف</th>
+</tr>
+
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let clients =
+JSON.parse(localStorage.getItem("clients")) || [];
+
+function showClients(){
+
+let table =
+document.getElementById("tableBody");
+
+table.innerHTML = "";
+
+clients.forEach((client,index)=>{
+
+table.innerHTML += `
+
+<tr>
+
+<td>
+<input
+value="${client.name || ''}"
+onchange="updateField(${index},'name',this.value)">
+</td>
+
+<td>
+<input
+value="${client.phone || ''}"
+onchange="updateField(${index},'phone',this.value)">
+</td>
+
+<td>
+<input
+value="${client.email || ''}"
+onchange="updateField(${index},'email',this.value)">
+</td>
+
+<td>
+${client.date || '-'}
+</td>
+
+<td>
+<input
+value="${client.service || ''}"
+onchange="updateField(${index},'service',this.value)">
+</td>
+
+<td>
+<textarea
+onchange="updateField(${index},'notes',this.value)"
+>${client.notes || ''}</textarea>
+</td>
+
+<td>
+<button class="edit"
+onclick="saveEdit(${index})">
+تعديل
+</button>
+</td>
+
+<td>
+<button class="delete"
+onclick="deleteClient(${index})">
+حذف
+</button>
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function updateField(index,field,value){
+
+clients[index][field] = value;
+
+}
+
+function saveEdit(index){
+
+localStorage.setItem(
+"clients",
+JSON.stringify(clients)
+);
+
+alert("تم تعديل بيانات العميل");
+
+}
+
+function deleteClient(index){
+
+clients.splice(index,1);
+
+localStorage.setItem(
+"clients",
+JSON.stringify(clients)
+);
+
+showClients();
+
+}
+
+showClients();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل عميل</title>
+
+<style>
+body{
+  font-family: Tahoma;
+  background:#f2f4f7;
+  margin:0;
+}
+
+.header{
+  background:#2f4b6e;
+  color:#fff;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.top-buttons{
+  display:flex;
+  gap:10px;
+  margin:20px;
+}
+
+.btn{
+  background:#fff;
+  padding:10px 15px;
+  border-radius:6px;
+  text-decoration:none;
+  color:#000;
+}
+
+.form-box{
+  width:80%;
+  margin:40px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+/* 🔥 الخدمات */
+.services{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:10px 0;
+}
+
+.service-box{
+  padding:10px 15px;
+  border:1px solid #2f4b6e;
+  border-radius:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:0.3s;
+  user-select:none;
+}
+
+.service-box.active{
+  background:#2f4b6e;
+  color:#fff;
+}
+
+button{
+  background:#2f4b6e;
+  color:#fff;
+  padding:12px;
+  border:none;
+  width:100%;
+  border-radius:5px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>نظام إدارة العملاء</h2>
+</div>
+
+<div class="top-buttons">
+  <a href="index1.html" class="btn">تسجيل عميل</a>
+  <a href="index3.html" class="btn">لوحة تحكم</a>
+</div>
+
+<div class="form-box">
+
+<h2>تسجيل عميل جديد</h2>
+
+<input type="text" id="name" placeholder="اسم العميل">
+<input type="text" id="phone" placeholder="رقم الهاتف (11 رقم)">
+<input type="email" id="email" placeholder="البريد الإلكتروني">
+<input type="date" id="date">
+
+<h3>اختار الخدمات</h3>
+
+<div class="services">
+
+  <div class="service-box" data-value="مواقع">مواقع</div>
+  <div class="service-box" data-value="متاجر">متاجر</div>
+  <div class="service-box" data-value="الأمن السيبراني">الأمن السيبراني</div>
+  <div class="service-box" data-value="تصميم UI/UX">تصميم UI/UX</div>
+  <div class="service-box" data-value="جرافيك">جرافيك</div>
+  <div class="service-box" data-value="الهوية البصرية">الهوية البصرية</div>
+  <div class="service-box" data-value="إدارة السوشيال ميديا">إدارة السوشيال ميديا</div>
+<div class="service-box" data-value="إدارة السوشيال ميديا">  انتاج البصري</div>
+<div class="service-box" data-value="إدارة السوشيال ميديا">تصوير</div>
+</div>
+
+<textarea id="notes" placeholder="ملاحظات"></textarea>
+
+<button onclick="addClient()">تسجيل العميل</button>
+
+</div>
+
+<script>
+
+let clients = JSON.parse(localStorage.getItem("clients")) || [];
+
+/* 🔥 اختيار الخدمات */
+document.querySelectorAll(".service-box").forEach(box=>{
+  box.addEventListener("click", function(){
+    this.classList.toggle("active");
+  });
+});
+
+/* 🔥 تسجيل عميل */
+function addClient(){
+
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let email = document.getElementById("email").value;
+  let date = document.getElementById("date").value || new Date().toISOString().split("T")[0];
+  let notes = document.getElementById("notes").value;
+
+  // الخدمات المختارة
+  let services = [];
+  document.querySelectorAll(".service-box.active").forEach(box=>{
+    services.push(box.getAttribute("data-value"));
+  });
+
+  // 🔥 validation الاسم
+  if(name === ""){
+    alert("الاسم مطلوب");
+    return;
+  }
+
+  // 🔥 11 رقم فقط
+  if(!/^\d{11}$/.test(phone)){
+    alert("رقم الهاتف لازم يكون 11 رقم");
+    return;
+  }
+
+  // لازم خدمة
+  if(services.length === 0){
+    alert("اختار خدمة واحدة على الأقل");
+    return;
+  }
+
+  let client = {
+    id: clients.length + 1,
+    name,
+    phone,
+    email,
+    date,
+    services,
+    notes,
+    status: "active"
+  };
+
+  clients.push(client);
+  localStorage.setItem("clients", JSON.stringify(client));
+
+  alert("تم تسجيل العميل ✅");
+
+  // reset
+  document.getElementById("name").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("notes").value = "";
+
+  document.querySelectorAll(".service-box").forEach(b=>{
+    b.classList.remove("active");
+  });
+}
+
+</script>
+
+</body>
+</html>
